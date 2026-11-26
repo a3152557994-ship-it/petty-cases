@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Who Ate the Labeled Lunch? | Interactive IBPO Case #01 & Bonus Case #31</title>
-  <meta name="description" content="Play Case #01 and Bonus Holiday Case #31 from 'Who Ate the Labeled Lunch?: 30 Petty Workplace Cold Cases' — an interactive detective logic puzzle dossier." />
+  <title>Who Ate the Labeled Lunch? | 30 Petty Workplace Cold Cases to Crack with Logic Grids</title>
+  <meta name="description" content="Play Case #01 and Bonus Holiday Case #31 from 'Who Ate the Labeled Lunch?: 30 Petty Workplace Cold Cases to Crack with Logic Grids' by Special Agent Vance (IBPO Press)." />
   <style>
     :root {
       --bg: #0e1620;
@@ -57,14 +57,32 @@
       line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--yellow);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     h1 span { color: #fff; display: block; }
+    .book-sub {
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
     .sub {
       color: #cbd5e1;
       max-width: 680px;
-      margin: 0 auto 22px;
-      font-size: 1.05rem;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+    }
+    .progress-pill {
+      display: inline-block;
+      background: #0f172a;
+      border: 1.5px solid var(--yellow);
+      color: var(--yellow);
+      font-family: ui-monospace, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
     }
     .tabs {
       display: flex;
@@ -167,7 +185,6 @@
       left: 0;
       font-family: ui-monospace, monospace;
     }
-    /* Interactive Logic Grid */
     .grid-help {
       font-size: 0.85rem;
       color: #475569;
@@ -278,19 +295,92 @@
     }
     .result-banner.win { display: block; background: #dcfce7; border: 2px solid var(--green); color: #14532d; }
     .result-banner.fail { display: block; background: #fee2e2; border: 2px solid var(--red); color: #7f1d1d; }
+    .next-case-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: #0f172a;
+      color: var(--yellow);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
     .book-promo {
       max-width: 1040px;
       margin: 28px auto 0;
-      padding: 24px 20px;
+      padding: 26px 22px;
       background: var(--panel);
       border: 2px solid var(--yellow);
       border-radius: 12px;
       text-align: center;
     }
     .book-promo h2 { color: var(--yellow); margin-bottom: 8px; }
-    .book-promo p { color: #cbd5e1; max-width: 720px; margin: 0 auto 14px; }
-    .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-family: ui-monospace, monospace; font-size: 12px; color: #f8fafc; }
+    .book-promo p { color: #cbd5e1; max-width: 740px; margin: 0 auto 14px; }
+    .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-family: ui-monospace, monospace; font-size: 12px; color: #f8fafc; margin-bottom: 18px; }
     .badges span { background: #0f172a; padding: 6px 12px; border-radius: 999px; border: 1px solid #334155; }
+    .edition-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #0f172a;
+      border: 1.5px dashed var(--yellow);
+      border-radius: 10px;
+      padding: 16px 18px;
+      text-align: left;
+    }
+    .edition-card .ed-hdr {
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--yellow);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .edition-card .ed-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .edition-card .ed-meta {
+      font-size: 0.86rem;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    .cta-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cta-yellow {
+      background: var(--yellow);
+      color: #0f172a;
+      border: none;
+      font-weight: 800;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 220px;
+    }
+    .cta-outline {
+      background: transparent;
+      color: #f8fafc;
+      border: 1.5px solid #64748b;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .copy-feedback {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #4ade80;
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
@@ -298,10 +388,12 @@
   <header>
     <div class="pill">INTERNAL BUREAU OF PETTY OFFENSES // INTERACTIVE CASE LAB</div>
     <h1>WHO ATE THE <span>LABELED LUNCH?</span></h1>
-    <p class="sub">Crack a real workplace felony right in your browser! Click any grid square to cycle <strong>✗ (Eliminate)</strong> &rarr; <strong>✓ (Match)</strong> &rarr; Blank.</p>
+    <div class="book-sub">30 Petty Workplace Cold Cases to Crack with Logic Grids</div>
+    <p class="sub">Crack two real workplace felonies right in your browser! Click any grid square to cycle <strong>✗ (Eliminate)</strong> &rarr; <strong>✓ (Match)</strong> &rarr; Blank.</p>
+    <div class="progress-pill" id="prog-pill">DETECTIVE CLEARANCE: 0 / 2 FREE CASES CRACKED</div>
     <div class="tabs">
       <button class="tab-btn active" onclick="loadCase(0)" id="tab0">Sample Case #01: Brianna's Brioche</button>
-      <button class="tab-btn" onclick="loadCase(1)" id="tab1">Reader Bonus Case #31: New Year's Cork Incident</button>
+      <button class="tab-btn" onclick="loadCase(1)" id="tab1">Reader Bonus Case #31: Ceiling Tile Crater</button>
     </div>
   </header>
 
@@ -344,16 +436,23 @@
   </main>
 
   <section class="book-promo">
-    <h2>Craving 30 Full Print-Dossier Cold Cases (+ 8 Cut-Out Office Crime Tickets)?</h2>
-    <p>The full 108-page 8.5" &times; 11" paperback dossier features flat no-flip two-page spreads, odor-plume floor plans, encrypted Secret Santa sticky notes, 'Three Truths &amp; One Liar' HR interrogations, and cut-out violation citations for your real breakroom!</p>
+    <h2>Craving All 30 Full Print-Dossier Cold Cases (+ 8 Cut-Out Office Crime Tickets)?</h2>
+    <p>The complete 108-page 8.5" &times; 11" paperback dossier features flat no-flip two-page spreads, breakroom odor-plume floor plans, encrypted Secret Santa sticky notes, 'Three Truths &amp; One Liar' HR interrogations, and cut-out violation citations for your real office sink or printer!</p>
     <div class="badges">
-      <span>✓ 30 Verified Unique Cases</span>
+      <span>✓ 30 Solver-Verified Cases</span>
       <span>✓ 3 Escalating Clearance Tiers</span>
       <span>✓ 8 Cut-Out Coworker Tickets</span>
-      <span>✓ ISBN: 979-8145584073</span>
+      <span>✓ 8.5" &times; 11" Paperback (108p)</span>
     </div>
-    <div style="margin-top:18px;">
-      <a href="https://www.amazon.com/s?k=9798145584073" target="_blank" rel="noopener" style="display:inline-block;background:#facc15;color:#0f172a;font-weight:800;padding:12px 24px;border-radius:8px;text-decoration:none;font-size:15px;">Order the 108-Page Print Dossier on Amazon &rarr;</a>
+    <div class="edition-card">
+      <div class="ed-hdr">OFFICIAL PRINT DOSSIER CATALOG CARD (SAVE FOR AMAZON / BOOKSTORES)</div>
+      <div class="ed-title">Who Ate the Labeled Lunch?: 30 Petty Workplace Cold Cases to Crack with Logic Grids</div>
+      <div class="ed-meta">Author: Special Agent Vance &bull; Publisher: IBPO Press &bull; Reference ISBN-13: 979-8145584073 (Print Edition Rollout)</div>
+      <div class="cta-group">
+        <button class="cta-yellow" type="button" onclick="copyBookCard()">📋 Copy Exact Title &amp; ISBN to Bookmark</button>
+        <button class="cta-outline" type="button" onclick="shareCaseLab()">🔗 Share Free Case Lab with a Coworker</button>
+      </div>
+      <div class="copy-feedback" id="copy-fb"></div>
     </div>
   </section>
 
@@ -384,7 +483,7 @@
         summary: "During the 4:30 PM Holiday Toast, someone aimed an unchilled bottle of sparkling apple cider straight upward, blasting an Acoustic Ceiling Tile in half and showering IT's router rack! Whoever currently pockets the Wire Cork Cage is guilty.",
         exTitle: "EXHIBIT BONUS: PARTY SNAPSHOT TIMESTAMP LOG",
         exLines: "16:31:05 | PHOTOBOOTH_CURTAIN | USER: TRISH_HR  | PAPER HAT ON\n16:31:18 | ROUTER_ALCOVE      | WET FOAM DETECTED + WIRE CAGE\n16:31:40 | SNACK_BUFFET       | PLASTIC FLUTE SPOTTED (NO CAGE)",
-        suspects: ["Trish (HR)", "lenny (Sales)", "Samir (Legal)"].map(x => x.replace(/^l/, "L")),
+        suspects: ["Trish (HR)", "Lenny (Sales)", "Samir (Legal)"],
         items: ["Paper Party Horn", "Wire Cork Cage", "Plastic Flute"],
         locs: ["Photobooth Curtain", "Router Alcove", "Snack Buffet"],
         clues: [
@@ -399,6 +498,20 @@
     ];
 
     let curIdx = 0;
+    const solvedSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem("ibpo_solved") || "[]");
+      saved.forEach(x => solvedSet.add(x));
+    } catch (_) {}
+
+    function updateProgressPill() {
+      const pill = document.getElementById("prog-pill");
+      if (solvedSet.size >= 2) {
+        pill.textContent = "🏆 CERTIFIED PETTY LEGEND: 2 / 2 FREE CASES CRACKED!";
+      } else {
+        pill.textContent = `DETECTIVE CLEARANCE: ${solvedSet.size} / 2 FREE CASES CRACKED`;
+      }
+    }
 
     function loadCase(idx) {
       curIdx = idx;
@@ -408,7 +521,7 @@
       document.getElementById("c-code").textContent = c.code;
       document.getElementById("c-title").textContent = c.title;
       document.getElementById("c-summary").textContent = c.summary;
-      document.getElementById("c-extitle").textContent = c.exTitle;
+      document.getElementById("c-extitle").textContent = c.extitle || c.exTitle;
       document.getElementById("c-exlines").textContent = c.exLines;
 
       const ul = document.getElementById("c-clues");
@@ -425,6 +538,7 @@
       res.className = "result-banner";
       res.style.display = "none";
       buildMatrix(c);
+      updateProgressPill();
     }
 
     function buildMatrix(c) {
@@ -478,11 +592,40 @@
       const res = document.getElementById("res-box");
       res.style.display = "block";
       if (s === c.ans.s && i === c.ans.i && l === c.ans.l) {
+        solvedSet.add(curIdx);
+        try { localStorage.setItem("ibpo_solved", JSON.stringify([...solvedSet])); } catch (_) {}
+        updateProgressPill();
         res.className = "result-banner win";
-        res.textContent = "🎉 " + c.outcome;
+        const otherIdx = curIdx === 0 ? 1 : 0;
+        const nextBtn = !solvedSet.has(otherIdx)
+          ? `<br><button class="next-case-btn" type="button" onclick="loadCase(${otherIdx});window.scrollTo({top:0,behavior:'smooth'})">Unlock &amp; Play ${otherIdx === 1 ? 'Bonus Case #31' : 'Sample Case #01'} &rarr;</button>`
+          : `<br><strong>🏆 Both Interactive Dossier Cases Solved! Save the full 30-case paperback card below.</strong>`;
+        res.innerHTML = "🎉 " + c.outcome + nextBtn;
       } else {
         res.className = "result-banner fail";
         res.textContent = "Not quite! Double-check your elimination rows and columns—or click 'HR Nudge' for a clue!";
+      }
+    }
+
+    async function copyBookCard() {
+      const txt = "Who Ate the Labeled Lunch?: 30 Petty Workplace Cold Cases to Crack with Logic Grids — by Special Agent Vance (IBPO Press, ISBN 979-8145584073)";
+      const fb = document.getElementById("copy-fb");
+      try {
+        await navigator.clipboard.writeText(txt);
+        fb.textContent = "✓ Copied exact title, author & ISBN! Search exact title on Amazon or your favorite bookstore.";
+      } catch (_) {
+        fb.textContent = "Copy manually: " + txt;
+      }
+    }
+
+    async function shareCaseLab() {
+      const url = "https://a3152557994-ship-it.github.io/petty-cases/";
+      const fb = document.getElementById("copy-fb");
+      try {
+        await navigator.clipboard.writeText(url);
+        fb.textContent = "✓ Copied interactive trial link (" + url + ") — paste it in your team chat!";
+      } catch (_) {
+        fb.textContent = "Share link: " + url;
       }
     }
 
