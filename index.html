@@ -82,8 +82,41 @@
       font-weight: 700;
       padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
+    .hero-kit-bar {
+      max-width: 780px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      border: 2px solid #4ade80;
+      border-radius: 10px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+    .hero-kit-bar .hk-txt {
+      font-size: 0.9rem;
+      color: #f0fdf4;
+      flex: 1;
+      min-width: 240px;
+    }
+    .hero-kit-bar .hk-txt strong { color: var(--yellow); }
+    .hero-kit-btn {
+      display: inline-block;
+      background: var(--yellow);
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .hero-kit-btn:hover { background: #fde047; }
     .tabs {
       display: flex;
       justify-content: center;
@@ -320,67 +353,136 @@
     .book-promo p { color: #cbd5e1; max-width: 740px; margin: 0 auto 14px; }
     .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-family: ui-monospace, monospace; font-size: 12px; color: #f8fafc; margin-bottom: 18px; }
     .badges span { background: #0f172a; padding: 6px 12px; border-radius: 999px; border: 1px solid #334155; }
-    .edition-card {
-      max-width: 680px;
-      margin: 0 auto;
-      background: #0f172a;
-      border: 1.5px dashed var(--yellow);
-      border-radius: 10px;
-      padding: 16px 18px;
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
       text-align: left;
     }
-    .edition-card .ed-hdr {
-      font-family: ui-monospace, monospace;
-      font-size: 12px;
-      color: var(--yellow);
-      font-weight: 800;
-      margin-bottom: 6px;
+    @media (max-width: 900px) {
+      .hub-grid { grid-template-columns: 1fr; }
     }
-    .edition-card .ed-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .edition-card .ed-meta {
-      font-size: 0.86rem;
-      color: #94a3b8;
-      margin-bottom: 12px;
-    }
-    .cta-group {
+    .hub-card {
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 18px;
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
-    .cta-yellow {
-      background: var(--yellow);
-      color: #0f172a;
-      border: none;
+    .hub-card.hc-free { border-color: #4ade80; background: linear-gradient(180deg, #0f291e 0%, #0f172a 100%); }
+    .hub-card.hc-ku { border-color: var(--yellow); }
+    .hub-card.hc-b2b { border-color: #38bdf8; }
+    .hc-badge {
+      display: inline-block;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
       font-weight: 800;
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      cursor: pointer;
-      flex: 1;
-      min-width: 220px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
     }
-    .cta-outline {
-      background: transparent;
-      color: #f8fafc;
-      border: 1.5px solid #64748b;
-      font-weight: 700;
-      padding: 11px 16px;
+    .hc-free .hc-badge { background: #16a34a; color: #fff; }
+    .hc-ku .hc-badge { background: var(--yellow); color: #0f172a; }
+    .hc-b2b .hc-badge { background: #0284c7; color: #fff; }
+    .hub-card h3 { font-size: 1.05rem; color: #fff; line-height: 1.35; margin-top: 8px; }
+    .hub-card p { font-size: 0.88rem; color: #cbd5e1; margin: 6px 0 0; line-height: 1.5; }
+    .cta-btn-block {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 11px 14px;
       border-radius: 8px;
       font-size: 13.5px;
       cursor: pointer;
+      border: none;
     }
-    .copy-feedback {
+    .btn-green { background: #22c55e; color: #052e16; }
+    .btn-green:hover { background: #4ade80; }
+    .btn-gold { background: var(--yellow); color: #0f172a; }
+    .btn-gold:hover { background: #fde047; }
+    .btn-sky { background: #38bdf8; color: #082f49; }
+    .btn-sky:hover { background: #7dd3fc; }
+    .mini-link-row {
+      display: flex;
+      gap: 8px;
       margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .mini-link-btn {
+      flex: 1;
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .mini-link-btn:hover { border-color: var(--yellow); color: #fff; }
+    .copy-feedback {
+      margin-top: 12px;
       font-size: 12.5px;
       font-weight: 700;
       color: #4ade80;
       min-height: 18px;
     }
+    .modal-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(2, 6, 23, 0.78);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-box {
+      max-width: 540px;
+      width: 100%;
+      background: #182232;
+      border: 2.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 22px;
+      color: #f8fafc;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+      text-align: left;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-box h3 { color: var(--yellow); margin-bottom: 8px; padding-right: 32px; }
+    .pkg-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .pkg-card strong { color: #fff; }
   </style>
 </head>
 <body>
@@ -391,6 +493,12 @@
     <div class="book-sub">30 Petty Workplace Cold Cases to Crack with Logic Grids</div>
     <p class="sub">Crack two real workplace felonies right in your browser! Click any grid square to cycle <strong>✗ (Eliminate)</strong> &rarr; <strong>✓ (Match)</strong> &rarr; Blank.</p>
     <div class="progress-pill" id="prog-pill">DETECTIVE CLEARANCE: 0 / 2 FREE CASES CRACKED</div>
+    <div class="hero-kit-bar">
+      <div class="hk-txt">
+        🎁 <strong>Hosting a Team Sync, Offsite, or Happy Hour?</strong> Grab our 12-page printable 5-case facilitator kit (with 15-min host guide &amp; sealed answer key) — <strong>$0, zero email gate!</strong>
+      </div>
+      <a class="hero-kit-btn" href="Free_5Case_Office_Party_Icebreaker_Kit.pdf" download="Free_5Case_Office_Party_Icebreaker_Kit.pdf">⬇ Download Free 5-Case PDF Kit</a>
+    </div>
     <div class="tabs">
       <button class="tab-btn active" onclick="loadCase(0)" id="tab0">Sample Case #01: Brianna's Brioche</button>
       <button class="tab-btn" onclick="loadCase(1)" id="tab1">Reader Bonus Case #31: Ceiling Tile Crater</button>
@@ -435,26 +543,82 @@
     </section>
   </main>
 
-  <section class="book-promo">
-    <h2>Craving All 30 Full Print-Dossier Cold Cases (+ 8 Cut-Out Office Crime Tickets)?</h2>
-    <p>The complete 108-page 8.5" &times; 11" paperback dossier features flat no-flip two-page spreads, breakroom odor-plume floor plans, encrypted Secret Santa sticky notes, 'Three Truths &amp; One Liar' HR interrogations, and cut-out violation citations for your real office sink or printer!</p>
+  <section class="book-promo" id="free-kit-hub">
+    <h2>Free Printable Team Kit, Kindle Unlimited &amp; Custom Company Mysteries</h2>
+    <p>No paywalls, no newsletter traps—print a ready-to-play 5-case icebreaker for your team right now, borrow all 30 cases free with Kindle Unlimited, or commission a custom mystery built around your own company's inside jokes!</p>
     <div class="badges">
-      <span>✓ 30 Solver-Verified Cases</span>
-      <span>✓ 3 Escalating Clearance Tiers</span>
-      <span>✓ 8 Cut-Out Coworker Tickets</span>
-      <span>✓ 8.5" &times; 11" Paperback (108p)</span>
+      <span>✓ 12-Page Printable Icebreaker ($0 • No Email Gate)</span>
+      <span>✓ Full 30-Case Book FREE on Kindle Unlimited</span>
+      <span>✓ $7.99 White Elephant Paperback (ISBN 979-8145584073)</span>
+      <span>✓ Custom Offsite Inside-Joke Packs</span>
     </div>
-    <div class="edition-card">
-      <div class="ed-hdr">OFFICIAL PRINT DOSSIER CATALOG CARD (SAVE FOR AMAZON / BOOKSTORES)</div>
-      <div class="ed-title">Who Ate the Labeled Lunch?: 30 Petty Workplace Cold Cases to Crack with Logic Grids</div>
-      <div class="ed-meta">Author: Special Agent Vance &bull; Publisher: IBPO Press &bull; Reference ISBN-13: 979-8145584073 (Print Edition Rollout)</div>
-      <div class="cta-group">
-        <button class="cta-yellow" type="button" onclick="copyBookCard()">📋 Copy Exact Title &amp; ISBN to Bookmark</button>
-        <button class="cta-outline" type="button" onclick="shareCaseLab()">🔗 Share Free Case Lab with a Coworker</button>
+
+    <div class="hub-grid">
+      <div class="hub-card hc-free">
+        <div>
+          <span class="hc-badge">100% FREE PDF • ZERO EMAIL WALL</span>
+          <h3>🎁 Download Free 5-Case Printable Office Team-Building Kit (PDF — $0, No Email Gate!)</h3>
+          <p>Instant 12-page 8.5" &times; 11" printable packet: 1-page HR/Host 15-minute run-of-show guide, Cases #01–#05 full 2-page dossiers with zebra L-grids, and a Host-only Sealed Answer Vault.</p>
+        </div>
+        <div>
+          <a class="cta-btn-block btn-green" href="Free_5Case_Office_Party_Icebreaker_Kit.pdf" download="Free_5Case_Office_Party_Icebreaker_Kit.pdf">📥 Download 5-Case Printable Kit (PDF)</a>
+          <div class="mini-link-row">
+            <button class="mini-link-btn" type="button" onclick="shareCaseLab()">🔗 Copy Kit &amp; Case Lab Link for Team Chat</button>
+          </div>
+        </div>
       </div>
-      <div class="copy-feedback" id="copy-fb"></div>
+
+      <div class="hub-card hc-ku">
+        <div>
+          <span class="hc-badge">AMAZON KDP SELECT &amp; GIFT PRINT</span>
+          <h3>📖 Read Full 30-Case Book FREE on Kindle Unlimited</h3>
+          <p>Read all 30 mathematically verified cases for <strong>$0.00 with Kindle Unlimited</strong>—or grab the 108-page physical dossier (with 8 cut-out office violation tickets!) at our near-cost <strong>$7.99</strong> White Elephant gift price.</p>
+        </div>
+        <div>
+          <a class="cta-btn-block btn-gold" id="ku-link" href="https://www.amazon.com/s?k=Who+Ate+the+Labeled+Lunch+Special+Agent+Vance" target="_blank" rel="noopener">📖 Read FREE on Kindle Unlimited / $7.99 Print</a>
+          <div class="mini-link-row">
+            <button class="mini-link-btn" type="button" onclick="copyBookCard()">📋 Copy Exact Title &amp; ISBN (979-8145584073)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hub-card hc-b2b">
+        <div>
+          <span class="hc-badge">CUSTOM OFFSITE &amp; CREATOR TIP JAR</span>
+          <h3>🏢 Need a Custom Mystery Written Around Your Own Company's Inside Jokes for Your Next Offsite?</h3>
+          <p>Planning an all-hands retreat, offsite, or holiday party? We write bespoke logic-grid cold cases starring your real departments, harmless inside jokes &amp; culture quirks (or buy Agent Vance a coffee!).</p>
+        </div>
+        <div>
+          <button class="cta-btn-block btn-sky" type="button" onclick="openCustomModal()">🏢 Book a Custom Team Pack / Buy Me a Coffee</button>
+          <div class="mini-link-row">
+            <a class="mini-link-btn" id="coffee-direct" href="mailto:a3152557994@gmail.com?subject=Custom%20Company%20Mystery%20Pack%20%2F%20IBPO%20Coffee%20Support">✉️ Direct Email Inquiry</a>
+          </div>
+        </div>
+      </div>
     </div>
+    <div class="copy-feedback" id="copy-fb"></div>
   </section>
+
+  <div class="modal-mask" id="custom-modal" onclick="if(event.target===this)closeCustomModal()">
+    <div class="modal-box">
+      <button class="modal-close" type="button" onclick="closeCustomModal()">&times;</button>
+      <h3>🏢 Custom Company Inside-Joke Mystery Pack &amp; Creator Support</h3>
+      <p style="font-size:0.9rem;color:#cbd5e1;">Turn your team's harmless quirks—the chronically broken espresso machine, mysterious staging-server deploys, or legendary offsite traditions—into solver-verified IBPO detective dossiers!</p>
+      <div class="pkg-card">
+        <strong>🕵️ Bespoke Offsite / Retreat Team Pack (48–72h Turnaround)</strong><br>
+        3 to 5 custom 2-page printable logic-grid mysteries tailored to your real team names, departments &amp; inside jokes + Facilitator Run-of-Show + Sealed Answer Key PDF.
+      </div>
+      <div class="pkg-card">
+        <strong>☕ Support Independent Puzzle Craft / Bulk Paperback Copies</strong><br>
+        Enjoyed the free 5-case kit with your team? Send a quick note to tip the IBPO coffee fund or request bulk team paperback copies ($7.99/copy on Amazon).
+      </div>
+      <div class="btn-row">
+        <a class="btn-primary" id="modal-book-btn" style="text-align:center;text-decoration:none;" href="mailto:a3152557994@gmail.com?subject=Custom%20Office%20Mystery%20Team%20Pack%20Inquiry&amp;body=Hi%20Special%20Agent%20Vance%2C%0A%0AWe'd%20love%20a%20custom%20office%20mystery%20pack%20for%20our%20upcoming%20team%20event!%0A-%20Event%20Date%3A%20%0A-%20Team%20Size%3A%20%0A-%203%20Harmless%20Company%20Inside%20Jokes%20%2F%20Departments%3A%20">✉️ Send Custom Offsite Inquiry</a>
+        <button class="btn-secondary" type="button" onclick="copyBriefTemplate()">📋 Copy Brief Template</button>
+      </div>
+      <div class="copy-feedback" id="modal-fb"></div>
+    </div>
+  </div>
 
   <script>
     const CASES = [
@@ -607,12 +771,17 @@
       }
     }
 
+    // Optional direct checkout / tip URLs (leave empty "" to use built-in Amazon search & custom brief modal)
+    const KINDLE_UNLIMITED_URL = "";
+    const CUSTOM_TEAM_PACK_URL = "";
+    const BUY_ME_A_COFFEE_URL = "";
+
     async function copyBookCard() {
-      const txt = "Who Ate the Labeled Lunch?: 30 Petty Workplace Cold Cases to Crack with Logic Grids — by Special Agent Vance (IBPO Press, ISBN 979-8145584073)";
+      const txt = "Who Ate the Labeled Lunch?: 30 Petty Workplace Cold Cases to Crack with Logic Grids — by Special Agent Vance (FREE on Kindle Unlimited | $7.99 Paperback ISBN 979-8145584073)";
       const fb = document.getElementById("copy-fb");
       try {
         await navigator.clipboard.writeText(txt);
-        fb.textContent = "✓ Copied exact title, author & ISBN! Search exact title on Amazon or your favorite bookstore.";
+        fb.textContent = "✓ Copied exact title & ISBN! Search on Amazon to read FREE on Kindle Unlimited or grab the $7.99 print dossier.";
       } catch (_) {
         fb.textContent = "Copy manually: " + txt;
       }
@@ -623,10 +792,42 @@
       const fb = document.getElementById("copy-fb");
       try {
         await navigator.clipboard.writeText(url);
-        fb.textContent = "✓ Copied interactive trial link (" + url + ") — paste it in your team chat!";
+        fb.textContent = "✓ Copied link (" + url + ") — includes 2 browser cases + Free 5-Case Printable Team Kit!";
       } catch (_) {
         fb.textContent = "Share link: " + url;
       }
+    }
+
+    function openCustomModal() {
+      if (CUSTOM_TEAM_PACK_URL && CUSTOM_TEAM_PACK_URL.trim()) {
+        window.open(CUSTOM_TEAM_PACK_URL.trim(), "_blank", "noopener");
+        return;
+      }
+      document.getElementById("custom-modal").classList.add("open");
+    }
+
+    function closeCustomModal() {
+      document.getElementById("custom-modal").classList.remove("open");
+    }
+
+    async function copyBriefTemplate() {
+      const brief = "Email: a3152557994@gmail.com | Subject: Custom Office Mystery Team Pack | Team Size: ___ | Event Date: ___ | 3 Harmless Inside Jokes/Quirks: ___";
+      const mfb = document.getElementById("modal-fb");
+      try {
+        await navigator.clipboard.writeText(brief);
+        mfb.textContent = "✓ Copied inquiry template + email! Paste into your email client anytime.";
+      } catch (_) {
+        mfb.textContent = brief;
+      }
+    }
+
+    if (KINDLE_UNLIMITED_URL && KINDLE_UNLIMITED_URL.trim()) {
+      document.getElementById("ku-link").href = KINDLE_UNLIMITED_URL.trim();
+    }
+    if (BUY_ME_A_COFFEE_URL && BUY_ME_A_COFFEE_URL.trim()) {
+      document.getElementById("coffee-direct").href = BUY_ME_A_COFFEE_URL.trim();
+      document.getElementById("coffee-direct").textContent = "☕ Buy Agent Vance a Coffee";
+      document.getElementById("coffee-direct").target = "_blank";
     }
 
     loadCase(0);
